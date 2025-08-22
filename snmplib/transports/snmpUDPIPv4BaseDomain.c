@@ -164,7 +164,7 @@ netsnmp_udpipv4base_transport_bind(netsnmp_transport *t,
 
     if (flags & NETSNMP_TSPEC_LOCAL) {
 #ifdef NETSNMP_NO_LISTEN_SUPPORT
-        return NULL;
+        return 0;
 #endif /* NETSNMP_NO_LISTEN_SUPPORT */
 #if defined(HAVE_IP_PKTINFO) && !defined(WIN32)
         if (setsockopt(t->sock, SOL_IP, IP_PKTINFO, &sockopt, sizeof sockopt) == -1) {
